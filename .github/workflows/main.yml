@@ -1,0 +1,23 @@
+name: Generation Artefact Examen
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Créer le fichier build_info.txt
+        # Cette commande insère la date du jour dans le fichier
+        run: date > build_info.txt
+
+      - name: Sauvegarder l'Artefact
+        # Utilisation de l'action officielle demandée
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mon-Artefact-Build
+          path: build_info.txt
